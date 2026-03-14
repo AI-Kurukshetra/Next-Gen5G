@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
-import { createTestCaseAction, deleteTestCaseAction, updateTestCaseAction } from "@/app/actions/test-cases";
+import { createTestCaseAction } from "@/app/actions/test-cases";
 import { runPredefinedTestAction } from "@/app/actions/tests";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { TestCaseActions } from "@/components/tests/test-case-actions";
 import {
   Table,
   TableBody,
@@ -38,12 +39,14 @@ const initialRunTestFormState: RunTestFormState = {
   fieldErrors: {},
   message: "",
   status: "idle",
+  values: {},
 };
 
 const initialCreateTestCaseState: CreateTestCaseFormState = {
   fieldErrors: {},
   message: "",
   status: "idle",
+  values: {},
 };
 
 const utcDateFormatter = new Intl.DateTimeFormat("en-US", {
@@ -57,8 +60,6 @@ const utcDateFormatter = new Intl.DateTimeFormat("en-US", {
 
 const selectClassName =
   "flex h-11 w-full rounded-2xl border border-input bg-background/90 px-4 py-2 text-sm text-foreground shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60";
-const inlineControlClassName =
-  "h-9 min-w-[7rem] rounded-xl border border-input bg-background/90 px-2 py-1 text-xs text-foreground shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60";
 
 const caseSortOptions: Array<{ label: string; value: TestCaseSortBy }> = [
   { label: "Name", value: "name" },
@@ -243,7 +244,12 @@ export function TestRunnerPanel({ data }: { data: TestsPageData }) {
           <form action={runFormAction} className="grid gap-4" noValidate>
             <div className="space-y-2">
               <Label htmlFor="run-testCaseId">Test case</Label>
-              <select className={selectClassName} defaultValue="" id="run-testCaseId" name="testCaseId">
+              <select
+                className={selectClassName}
+                defaultValue={runState.values.testCaseId ?? ""}
+                id="run-testCaseId"
+                name="testCaseId"
+              >
                 <option value="">Select predefined test case</option>
                 {data.runTestCases
                   .filter((testCase) => testCase.isActive)
@@ -260,7 +266,12 @@ export function TestRunnerPanel({ data }: { data: TestsPageData }) {
 
             <div className="space-y-2">
               <Label htmlFor="run-nodeId">Node</Label>
-              <select className={selectClassName} defaultValue="" id="run-nodeId" name="nodeId">
+              <select
+                className={selectClassName}
+                defaultValue={runState.values.nodeId ?? ""}
+                id="run-nodeId"
+                name="nodeId"
+              >
                 <option value="">Select target node</option>
                 {data.nodes.map((node) => (
                   <option key={node.id} value={node.id}>
@@ -315,21 +326,36 @@ export function TestRunnerPanel({ data }: { data: TestsPageData }) {
               <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                 <div className="space-y-2">
                   <Label htmlFor="case-name">Name</Label>
-                  <Input id="case-name" name="name" placeholder="Latency Regression Guard" />
+                  <Input
+                    defaultValue={createCaseState.values.name ?? ""}
+                    id="case-name"
+                    name="name"
+                    placeholder="Latency Regression Guard"
+                  />
                   {createCaseState.fieldErrors.name?.[0] ? (
                     <p className="text-sm text-destructive">{createCaseState.fieldErrors.name[0]}</p>
                   ) : null}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="case-slug">Slug</Label>
-                  <Input id="case-slug" name="slug" placeholder="latency-regression-guard" />
+                  <Input
+                    defaultValue={createCaseState.values.slug ?? ""}
+                    id="case-slug"
+                    name="slug"
+                    placeholder="latency-regression-guard"
+                  />
                   {createCaseState.fieldErrors.slug?.[0] ? (
                     <p className="text-sm text-destructive">{createCaseState.fieldErrors.slug[0]}</p>
                   ) : null}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="case-category">Category</Label>
-                  <Input id="case-category" name="category" placeholder="QoS" />
+                  <Input
+                    defaultValue={createCaseState.values.category ?? ""}
+                    id="case-category"
+                    name="category"
+                    placeholder="QoS"
+                  />
                   {createCaseState.fieldErrors.category?.[0] ? (
                     <p className="text-sm text-destructive">{createCaseState.fieldErrors.category[0]}</p>
                   ) : null}
@@ -338,7 +364,7 @@ export function TestRunnerPanel({ data }: { data: TestsPageData }) {
                   <Label htmlFor="case-targetMetric">Target metric</Label>
                   <select
                     className={selectClassName}
-                    defaultValue="latency_ms"
+                    defaultValue={createCaseState.values.targetMetric || "latency_ms"}
                     id="case-targetMetric"
                     name="targetMetric"
                   >
@@ -355,7 +381,7 @@ export function TestRunnerPanel({ data }: { data: TestsPageData }) {
                   <Label htmlFor="case-passCondition">Pass condition</Label>
                   <select
                     className={selectClassName}
-                    defaultValue="lte"
+                    defaultValue={createCaseState.values.passCondition || "lte"}
                     id="case-passCondition"
                     name="passCondition"
                   >
@@ -368,14 +394,26 @@ export function TestRunnerPanel({ data }: { data: TestsPageData }) {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="case-passThreshold">Pass threshold</Label>
-                  <Input id="case-passThreshold" name="passThreshold" step="0.01" type="number" />
+                  <Input
+                    defaultValue={createCaseState.values.passThreshold ?? ""}
+                    id="case-passThreshold"
+                    name="passThreshold"
+                    step="0.01"
+                    type="number"
+                  />
                   {createCaseState.fieldErrors.passThreshold?.[0] ? (
                     <p className="text-sm text-destructive">{createCaseState.fieldErrors.passThreshold[0]}</p>
                   ) : null}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="case-duration">Duration (seconds)</Label>
-                  <Input id="case-duration" name="estimatedDurationSeconds" step="1" type="number" />
+                  <Input
+                    defaultValue={createCaseState.values.estimatedDurationSeconds ?? ""}
+                    id="case-duration"
+                    name="estimatedDurationSeconds"
+                    step="1"
+                    type="number"
+                  />
                   {createCaseState.fieldErrors.estimatedDurationSeconds?.[0] ? (
                     <p className="text-sm text-destructive">
                       {createCaseState.fieldErrors.estimatedDurationSeconds[0]}
@@ -386,6 +424,7 @@ export function TestRunnerPanel({ data }: { data: TestsPageData }) {
               <div className="space-y-2">
                 <Label htmlFor="case-description">Description</Label>
                 <Input
+                  defaultValue={createCaseState.values.description ?? ""}
                   id="case-description"
                   name="description"
                   placeholder="Checks sustained latency under expected slice load."
@@ -537,38 +576,13 @@ export function TestRunnerPanel({ data }: { data: TestsPageData }) {
                   </div>
                   <p className="font-medium">{testCase.name}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{testCase.description}</p>
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <form action={updateTestCaseAction} className="flex flex-wrap items-center gap-2">
-                      <input name="testCaseId" type="hidden" value={testCase.id} />
-                      <select
-                        className={inlineControlClassName}
-                        defaultValue={testCase.passCondition}
-                        name="passCondition"
-                      >
-                        <option value="lte">lte</option>
-                        <option value="gte">gte</option>
-                      </select>
-                      <input
-                        className={inlineControlClassName}
-                        defaultValue={testCase.passThreshold}
-                        name="passThreshold"
-                        step="0.01"
-                        type="number"
-                      />
-                      <label className="flex items-center gap-1 text-xs text-muted-foreground">
-                        <input defaultChecked={testCase.isActive} name="isActive" type="checkbox" />
-                        active
-                      </label>
-                      <Button size="sm" type="submit" variant="outline">
-                        Update
-                      </Button>
-                    </form>
-                    <form action={deleteTestCaseAction}>
-                      <input name="testCaseId" type="hidden" value={testCase.id} />
-                      <Button size="sm" type="submit" variant="outline">
-                        Delete
-                      </Button>
-                    </form>
+                  <div className="mt-3">
+                    <TestCaseActions
+                      isActive={testCase.isActive}
+                      passCondition={testCase.passCondition}
+                      passThreshold={testCase.passThreshold}
+                      testCaseId={testCase.id}
+                    />
                   </div>
                 </div>
               ))

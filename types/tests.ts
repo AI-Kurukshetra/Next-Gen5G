@@ -1,14 +1,16 @@
 import type { Database } from "@/types/supabase";
 import type { AlertMetricType } from "@/types/alerts";
 
-type BaseRunTestFormState = {
-  fieldErrors: Partial<Record<"nodeId" | "testCaseId", string[]>>;
+type BaseRunTestFormState<FieldName extends string> = {
+  fieldErrors: Partial<Record<FieldName, string[]>>;
   message: string;
   status: "idle" | "server_error" | "success" | "validation_error";
   submittedAt?: string;
+  values: Partial<Record<FieldName, string>>;
 };
 
-export type RunTestFormState = BaseRunTestFormState;
+export type RunTestFieldName = "nodeId" | "testCaseId";
+export type RunTestFormState = BaseRunTestFormState<RunTestFieldName>;
 export type SortOrder = "asc" | "desc";
 export type TestCaseSortBy = "category" | "created_at" | "name" | "pass_threshold";
 export type TestHistorySortBy = "executed_at" | "node_name" | "status" | "test_name";
@@ -90,6 +92,7 @@ type BaseTestCaseFormState<FieldName extends string> = {
   message: string;
   status: "idle" | "server_error" | "success" | "validation_error";
   submittedAt?: string;
+  values: Partial<Record<FieldName, string>>;
 };
 
 export type CreateTestCaseFieldName =

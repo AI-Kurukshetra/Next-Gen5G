@@ -3,6 +3,7 @@ type BaseAuthFormState<FieldName extends string> = {
   message: string;
   status: "idle" | "validation_error" | "server_error" | "success";
   submittedAt?: string;
+  values: Partial<Record<FieldName, string>>;
 };
 
 export type SignInFieldName = "email" | "password";

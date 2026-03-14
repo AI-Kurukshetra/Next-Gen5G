@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { deleteNodeAction, updateNodeAction } from "@/app/actions/nodes";
 import { CreateNodeForm } from "@/components/nodes/create-node-form";
+import { NodeRowActions } from "@/components/nodes/node-row-actions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -36,9 +36,6 @@ const statusBadgeClassNames = {
   offline: "bg-destructive/15 text-destructive",
   online: "bg-primary/12 text-primary",
 } as const;
-
-const selectClassName =
-  "flex h-9 rounded-xl border border-input bg-background/90 px-2 py-1 text-xs text-foreground shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60";
 
 function buildNodesHref(filters: NodesFilters, updates: Partial<NodesFilters>) {
   const nextFilters = {
@@ -292,33 +289,11 @@ export function NodeInventoryTable({ data }: NodesInventoryTableProps) {
                     {formatMetric(row.jitterMs, "ms")}
                   </TableCell>
                   <TableCell>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <form action={updateNodeAction} className="flex flex-wrap items-center gap-1">
-                        <input name="nodeId" type="hidden" value={row.id} />
-                        <select className={selectClassName} defaultValue={row.status} name="status">
-                          <option value="online">online</option>
-                          <option value="degraded">degraded</option>
-                          <option value="offline">offline</option>
-                          <option value="maintenance">maintenance</option>
-                        </select>
-                        <input
-                          className={selectClassName}
-                          defaultValue={row.availabilityPct}
-                          name="availabilityPct"
-                          step="0.01"
-                          type="number"
-                        />
-                        <Button size="sm" type="submit" variant="outline">
-                          Update
-                        </Button>
-                      </form>
-                      <form action={deleteNodeAction}>
-                        <input name="nodeId" type="hidden" value={row.id} />
-                        <Button size="sm" type="submit" variant="outline">
-                          Delete
-                        </Button>
-                      </form>
-                    </div>
+                    <NodeRowActions
+                      availabilityPct={row.availabilityPct}
+                      nodeId={row.id}
+                      status={row.status}
+                    />
                   </TableCell>
                 </TableRow>
               ))

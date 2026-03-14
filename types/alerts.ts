@@ -49,6 +49,7 @@ type BaseAlertFormState<FieldName extends string> = {
   message: string;
   status: "idle" | "server_error" | "success" | "validation_error";
   submittedAt?: string;
+  values: Partial<Record<FieldName, string>>;
 };
 
 export type CreateAlertFieldName =

@@ -4,10 +4,12 @@ export const initialSignInFormState: SignInFormState = {
   fieldErrors: {},
   message: "",
   status: "idle",
+  values: {},
 };
 
 export const initialSignUpFormState: SignUpFormState = {
   fieldErrors: {},
   message: "",
   status: "idle",
+  values: {},
 };

@@ -1,14 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowRight,
   BellRing,
-  Bot,
+  BrainCircuit,
   ChartNoAxesCombined,
-  FileText,
+  CheckCircle2,
+  Gauge,
   RadioTower,
   ShieldCheck,
-  Sparkles,
   Waypoints,
+  Workflow,
   type LucideIcon,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -16,71 +18,56 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { MarketingAssetUrls } from "@/lib/marketing/assets";
 
-const productModules: Array<{
+const heroSignals = [
+  {
+    label: "Core workflows",
+    title: "Monitoring, alerts, tests, and AI analysis",
+  },
+  {
+    label: "Access model",
+    title: "Protected dashboard routes with auth-first entry",
+  },
+  {
+    label: "Operational style",
+    title: "Seeded telecom data with explainable incident context",
+  },
+] as const;
+
+const capabilities: Array<{
   description: string;
-  href: string;
   icon: LucideIcon;
   title: string;
 }> = [
   {
-    description: "Track health score, traffic KPIs, active alerts, and recent AI signals.",
-    href: "/dashboard",
+    description:
+      "Track node status, slice posture, and KPI drift without bouncing between disconnected reports.",
     icon: ChartNoAxesCombined,
-    title: "Operations Overview",
+    title: "Operational Visibility",
   },
   {
-    description: "Manage node inventory, vendor coverage, and slice-level operational status.",
-    href: "/nodes",
-    icon: RadioTower,
-    title: "Node Inventory",
-  },
-  {
-    description: "Prioritize incidents by severity, threshold breach, and resolution state.",
-    href: "/alerts",
+    description:
+      "Create and resolve alerts with severity, threshold, and node context that stays audit-friendly.",
     icon: BellRing,
-    title: "Alert Center",
+    title: "Incident Discipline",
   },
   {
-    description: "Run predefined telecom validation cases and persist auditable outcomes.",
-    href: "/tests",
+    description:
+      "Run predefined telecom checks and preserve pass-fail evidence with execution history.",
     icon: Waypoints,
-    title: "Test Runner",
-  },
-  {
-    description: "Review explainable AI summaries with likely causes and operator guidance.",
-    href: "/analysis",
-    icon: Bot,
-    title: "AI Analysis",
-  },
-  {
-    description: "Combine metrics, alerts, tests, and findings into a single handoff view.",
-    href: "/reports",
-    icon: FileText,
-    title: "Operational Reports",
+    title: "Controlled Validation",
   },
 ];
 
-const signalCards = [
-  {
-    label: "Network health coverage",
-    value: "Latency, jitter, throughput, packet loss",
-  },
-  {
-    label: "Operational workflow",
-    value: "Alert triage, test execution, AI-guided analysis",
-  },
-  {
-    label: "Persistence model",
-    value: "Supabase auth, node data, alerts, cases, results, reports",
-  },
-];
+const primaryCtaClassName =
+  "bg-[#0f6c7b] text-white shadow-[0_24px_50px_-26px_rgba(15,108,123,0.95)] hover:bg-[#0c5965]";
+const secondaryCtaClassName =
+  "border-[#102033]/12 bg-white text-[#102033] shadow-[0_20px_44px_-30px_rgba(16,32,51,0.42)] hover:bg-[#e4f2f5] hover:text-[#102033]";
 
-const workflowSteps = [
-  "Ingest node metrics and map them to slices, vendors, and current operating status.",
-  "Raise threshold-driven alerts with severity and explicit node-to-metric linkage.",
-  "Run predefined telecom tests and persist pass or fail evidence with timestamps.",
-  "Generate AI summaries grounded in metrics, incidents, and recent execution history.",
-];
+const navLinks = [
+  { href: "#capabilities", label: "Capabilities" },
+  { href: "#workflows", label: "Workflows" },
+  { href: "#access", label: "Access" },
+] as const;
 
 type MarketingHomeProps = {
   assets: MarketingAssetUrls;
@@ -88,326 +75,303 @@ type MarketingHomeProps = {
 
 export function MarketingHome({ assets }: MarketingHomeProps) {
   return (
-    <main className="relative min-h-screen overflow-hidden">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[38rem] bg-[radial-gradient(circle_at_top,rgba(12,95,122,0.18),transparent_45%)]" />
-      <div className="pointer-events-none absolute right-[-8rem] top-40 size-72 rounded-full bg-[#c94f3d]/12 blur-3xl" />
-      <div className="pointer-events-none absolute bottom-0 left-[-5rem] size-80 rounded-full bg-primary/12 blur-3xl" />
+    <main className="relative min-h-screen overflow-hidden pb-14">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(15,108,123,0.18),transparent_33%),radial-gradient(circle_at_88%_10%,rgba(194,119,67,0.14),transparent_22%),linear-gradient(180deg,rgba(255,255,255,0.72),rgba(255,255,255,0)_28%)]" />
+      <div className="pointer-events-none absolute left-1/2 top-[-12rem] h-[24rem] w-[34rem] -translate-x-1/2 rounded-full bg-[#0f6c7b]/12 blur-3xl" />
 
-      <div className="mx-auto flex w-full max-w-[1460px] flex-col gap-8 px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
-        <Card className="border-border/60 bg-card/92 shadow-[0_28px_90px_-58px_rgba(8,23,34,0.9)] backdrop-blur">
-          <CardContent className="flex flex-col gap-6 px-5 py-4 sm:px-6 lg:px-8">
-            <header className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex items-center gap-4">
-                <div className="flex size-12 items-center justify-center rounded-2xl border border-primary/25 bg-primary/12 text-primary">
-                  <RadioTower className="size-5" />
-                </div>
-                <div className="space-y-1">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-                    NetPulse AI
-                  </p>
-                  <p className="text-lg font-semibold text-foreground">
-                    Telecom operations command center
-                  </p>
-                </div>
+      <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+        <header className="rounded-[1.9rem] border border-[#102033]/8 bg-white/72 shadow-[0_30px_80px_-58px_rgba(9,22,41,0.82)] backdrop-blur-xl">
+          <div className="flex flex-col gap-4 px-5 py-4 lg:flex-row lg:items-center lg:justify-between lg:px-6">
+            <div className="flex items-center gap-3">
+              <div className="flex size-11 items-center justify-center rounded-2xl border border-[#0f6c7b]/16 bg-[#0f6c7b]/10 text-[#0f6c7b]">
+                <RadioTower className="size-5" />
               </div>
-              <nav className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                <LandingNavLink href="#product">Product</LandingNavLink>
-                <LandingNavLink href="#workflow">Workflow</LandingNavLink>
-                <LandingNavLink href="#modules">Modules</LandingNavLink>
-                <Button asChild size="sm" variant="outline">
-                  <Link href="/signin">Sign in</Link>
-                </Button>
-                <Button asChild size="sm">
-                  <Link href="/signup">Start free</Link>
-                </Button>
-              </nav>
-            </header>
-
-            <section className="grid gap-6 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-center">
-              <div className="space-y-6">
-                <div className="flex flex-wrap items-center gap-3">
-                  <Badge className="bg-primary/12 text-primary hover:bg-primary/12">
-                    5G monitoring SaaS
-                  </Badge>
-                  <Badge
-                    className="border border-[#0d2330]/10 bg-[#0d2330] text-[#edf6fa]"
-                    variant="outline"
-                  >
-                    Built for dashboard operators
-                  </Badge>
-                </div>
-
-                <div className="space-y-4">
-                  <p className="text-sm font-medium uppercase tracking-[0.28em] text-muted-foreground">
-                    Monitoring. Alerting. Testing. Analysis.
-                  </p>
-                  <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-                    A production-style telecom landing page for a product that
-                    already feels operational.
-                  </h1>
-                  <p className="max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-                    NetPulse AI gives NOC and performance teams one surface for
-                    node visibility, threshold-driven incidents, predefined test
-                    execution, and explainable AI-assisted diagnostics across
-                    their 5G estate.
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-3">
-                  <Button asChild size="lg">
-                    <Link href="/signup">Create workspace</Link>
-                  </Button>
-                  <Button asChild size="lg" variant="outline">
-                    <Link href="/dashboard">View product modules</Link>
-                  </Button>
-                </div>
-
-                <div className="grid gap-3 sm:grid-cols-3">
-                  {signalCards.map((item) => (
-                    <SignalCard key={item.label} label={item.label} value={item.value} />
-                  ))}
-                </div>
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6a798b]">
+                  NetPulse AI
+                </p>
+                <p className="text-base font-semibold text-[#102033]">5G Operations Platform</p>
               </div>
+            </div>
 
-              <div className="relative">
-                <div className="absolute inset-x-8 bottom-[-1.5rem] h-16 rounded-full bg-primary/18 blur-2xl" />
-                <Card className="relative overflow-hidden border-[#0d2330]/12 bg-[#081722] text-white shadow-[0_34px_90px_-45px_rgba(8,23,34,0.92)]">
-                  <CardContent className="space-y-4 p-4 sm:p-5">
-                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-[1.5rem] border border-white/10 bg-white/[0.04] px-4 py-3">
-                      <div>
-                        <p className="text-[11px] uppercase tracking-[0.22em] text-slate-400">
-                          Live workspace
-                        </p>
-                        <p className="mt-1 text-sm font-medium text-slate-100">
-                          Operator console with persistent telemetry context
-                        </p>
-                      </div>
-                      <Badge className="bg-[#12364a] text-[#f3fbff]">Protected routes</Badge>
-                    </div>
+            <nav className="hidden items-center gap-6 lg:flex">
+              {navLinks.map((link) => (
+                <Link
+                  className="text-sm font-medium text-[#5c6c7d] transition-colors hover:text-[#102033]"
+                  href={link.href}
+                  key={link.href}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
 
-                    <div className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#0f2431]">
-                      <Image
-                        alt="NetPulse AI dashboard overview showing telecom health metrics and operational panels."
-                        className="h-auto w-full object-cover"
-                        height={900}
-                        priority
-                        sizes="(min-width: 1024px) 42vw, 100vw"
-                        src={assets.hero}
-                        width={1400}
-                      />
-                    </div>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild className={secondaryCtaClassName} size="sm" variant="outline">
+                <Link href="/signin">Sign in</Link>
+              </Button>
+              <Button asChild className={primaryCtaClassName} size="sm">
+                <Link href="/signup">Create account</Link>
+              </Button>
+            </div>
+          </div>
+        </header>
 
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      <OverlayMetric
-                        title="Alert-linked diagnostics"
-                        value="Threshold breach context is preserved across triage and analysis."
-                      />
-                      <OverlayMetric
-                        title="Predefined execution flow"
-                        value="Tests remain auditable with node mapping, status, summary, and timestamp."
-                      />
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            </section>
-          </CardContent>
-        </Card>
+        <section className="grid gap-8 py-8 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:py-14">
+          <div className="space-y-6 animate-in fade-in slide-in-from-left-4 duration-700">
+            <div className="flex flex-wrap gap-2">
+              <Badge className="bg-[#0f6c7b]/12 text-[#0f6c7b] hover:bg-[#0f6c7b]/12">
+                Telecom-grade workflow
+              </Badge>
+              <Badge className="bg-white/80 text-[#536273] hover:bg-white/80" variant="outline">
+                Modern command surface
+              </Badge>
+            </div>
 
-        <section
-          className="grid gap-6 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)]"
-          id="product"
-        >
-          <VisualStory
-            assetUrl={assets.operations}
-            badge="Operator visibility"
-            description="Move from broad network posture to module-level action without losing node, slice, or incident context."
-            title="Surface the operational picture before users drill into individual modules."
-          />
+            <div className="space-y-4">
+              <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance text-[#102033] sm:text-5xl lg:text-6xl">
+                Operate 5G monitoring, alerts, and validation from one credible control surface.
+              </h1>
+              <p className="max-w-2xl text-base leading-8 text-[#536273] sm:text-[1.05rem]">
+                NetPulse AI is built for telecom teams that need a focused workspace for node
+                health, alert handling, predefined test execution, and AI summaries grounded in
+                concrete network context.
+              </p>
+            </div>
 
-          <Card className="border-border/60 bg-card/92">
-            <CardContent className="flex h-full flex-col justify-between gap-8 p-6 lg:p-8">
-              <div className="space-y-4">
-                <Badge variant="secondary">Product direction</Badge>
-                <div className="space-y-3">
-                  <h2 className="text-3xl font-semibold tracking-tight">
-                    Built like a believable telecom SaaS, not a generic CRUD shell.
+            <div className="flex flex-wrap gap-3">
+              <Button asChild className={primaryCtaClassName} size="lg">
+                <Link href="/signup">
+                  Launch the workspace
+                  <ArrowRight className="size-4" />
+                </Link>
+              </Button>
+              <Button asChild className={secondaryCtaClassName} size="lg" variant="outline">
+                <Link href="/signin">Enter existing account</Link>
+              </Button>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-3">
+              {heroSignals.map((signal) => (
+                <div
+                  className="rounded-[1.5rem] border border-[#102033]/8 bg-white/72 p-4 shadow-[0_18px_50px_-40px_rgba(10,24,40,0.75)]"
+                  key={signal.label}
+                >
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7a8998]">
+                    {signal.label}
+                  </p>
+                  <p className="mt-2 text-sm font-medium leading-6 text-[#102033]">
+                    {signal.title}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="rounded-[2rem] border border-[#102033]/8 bg-white/72 p-5 shadow-[0_20px_55px_-45px_rgba(10,24,40,0.82)]">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#718193]">
+                    Built for believable telecom demos
+                  </p>
+                  <h2 className="mt-2 text-xl font-semibold tracking-tight text-[#102033]">
+                    Stronger narrative, clearer priorities, cleaner handoffs.
                   </h2>
-                  <p className="text-sm leading-7 text-muted-foreground sm:text-base">
-                    The homepage now explains the actual product flow: monitor
-                    nodes, react to alerts, run predefined checks, review AI
-                    findings, and consolidate the outcome into operational
-                    reporting.
+                </div>
+                <Badge className="bg-[#102033] text-white hover:bg-[#102033]">Ops-first UX</Badge>
+              </div>
+              <div className="mt-5 grid gap-4 sm:grid-cols-3">
+                <InlineDetail
+                  icon={Gauge}
+                  title="Health posture"
+                  value="Node status, slice alignment, and KPI drift stay visible from the first screen."
+                />
+                <InlineDetail
+                  icon={ShieldCheck}
+                  title="Alert context"
+                  value="Severity, thresholds, and affected nodes remain readable enough for fast triage."
+                />
+                <InlineDetail
+                  icon={BrainCircuit}
+                  title="AI grounding"
+                  value="Summaries reference concrete alerts, tests, and nodes instead of vague generic copy."
+                />
+              </div>
+            </div>
+          </div>
+
+          <Card className="relative overflow-hidden border-[#081e29]/10 bg-[#07171f] text-white shadow-[0_36px_90px_-50px_rgba(7,23,31,0.95)] animate-in fade-in slide-in-from-right-4 duration-700">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(50,136,155,0.28),transparent_32%),linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0))]" />
+            <CardContent className="relative space-y-5 p-5 sm:p-6">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-400">
+                    Platform snapshot
                   </p>
+                  <p className="mt-1 text-lg font-semibold text-white">
+                    Designed like an operations cockpit
+                  </p>
+                </div>
+                <Badge className="bg-white/12 text-white hover:bg-white/12">Protected dashboard</Badge>
+              </div>
+
+              <div className="grid gap-4 xl:grid-cols-[1.18fr_0.82fr]">
+                <div className="overflow-hidden rounded-[1.8rem] border border-white/10 bg-[#0d2734]">
+                  <Image
+                    alt="NetPulse AI dashboard preview showing monitoring and analysis panels."
+                    className="h-full w-full object-cover"
+                    height={960}
+                    priority
+                    sizes="(min-width: 1280px) 34vw, (min-width: 1024px) 44vw, 100vw"
+                    src={assets.hero}
+                    width={1400}
+                  />
+                </div>
+
+                <div className="grid gap-3">
+                  <DarkSignalCard
+                    detail="Consumer slice throughput remains the highest-impact issue in the west region."
+                    icon={BellRing}
+                    label="Priority lane"
+                    value="Mumbai RAN 09"
+                  />
+                  <DarkSignalCard
+                    detail="Delhi URLLC latency and jitter point to scheduler imbalance during peak load."
+                    icon={BrainCircuit}
+                    label="AI brief"
+                    value="Telemedicine drift"
+                  />
+                  <DarkSignalCard
+                    detail="Predefined checks keep pass-fail evidence attached to thresholds and execution time."
+                    icon={Workflow}
+                    label="Validation"
+                    value="Auditable results"
+                  />
                 </div>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
-                <CapabilityCard
-                  description="Auth-protected product area with dashboard-first navigation."
-                  icon={ShieldCheck}
-                  title="Operator-ready access"
-                />
-                <CapabilityCard
-                  description="Images can come from your S3 bucket without changing page code."
-                  icon={Sparkles}
-                  title="Asset-ready presentation"
-                />
-              </div>
-            </CardContent>
-          </Card>
-        </section>
-
-        <section className="grid gap-6 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]" id="workflow">
-          <Card className="border-border/60 bg-card/92">
-            <CardContent className="space-y-6 p-6 lg:p-8">
-              <div className="space-y-3">
-                <Badge variant="secondary">Operational workflow</Badge>
-                <h2 className="text-3xl font-semibold tracking-tight">
-                  The product narrative matches the user journey inside the app.
-                </h2>
-                <p className="max-w-3xl text-sm leading-7 text-muted-foreground sm:text-base">
-                  Each module contributes to one explainable flow rather than
-                  isolated screens. The landing page now sets that expectation
-                  before a user signs in.
+              <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.05] p-4">
+                <div className="flex items-center gap-3 text-slate-200">
+                  <div className="flex size-10 items-center justify-center rounded-2xl bg-white/10">
+                    <RadioTower className="size-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold">Professional by default</p>
+                    <p className="text-xs uppercase tracking-[0.18em] text-slate-400">
+                      Clear CTA contrast and calmer visual hierarchy
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-3 text-sm leading-7 text-slate-300">
+                  The landing page now prioritizes readable buttons, stronger structure, and a more
+                  credible telecom presentation instead of a generic startup hero.
                 </p>
               </div>
-
-              <div className="grid gap-3">
-                {workflowSteps.map((step, index) => (
-                  <div
-                    className="flex items-start gap-4 rounded-[1.5rem] border border-border/70 bg-background/70 px-4 py-4"
-                    key={step}
-                  >
-                    <div className="flex size-9 shrink-0 items-center justify-center rounded-2xl bg-primary/12 text-sm font-semibold text-primary">
-                      0{index + 1}
-                    </div>
-                    <p className="text-sm leading-6 text-muted-foreground">{step}</p>
-                  </div>
-                ))}
-              </div>
             </CardContent>
           </Card>
-
-          <VisualStory
-            assetUrl={assets.workflow}
-            badge="Execution path"
-            description="From telemetry and alerting through testing, analysis, and final reporting."
-            title="Show how monitoring data turns into action and decision support."
-          />
         </section>
 
-        <section className="space-y-5" id="modules">
-          <div className="space-y-3">
-            <Badge variant="secondary">Platform modules</Badge>
-            <h2 className="text-3xl font-semibold tracking-tight">
-              Every major page is visible from the first screen.
-            </h2>
-            <p className="max-w-3xl text-sm leading-7 text-muted-foreground sm:text-base">
-              This layout gives the homepage immediate product depth without
-              drifting into enterprise over-claiming or generic marketing copy.
+        <section className="py-8 sm:py-10" id="capabilities">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="space-y-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#718193]">
+                Core capabilities
+              </p>
+              <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-[#102033] sm:text-4xl">
+                A lean product scope with the right amount of telecom realism.
+              </h2>
+            </div>
+            <p className="max-w-2xl text-sm leading-7 text-[#5c6c7d] sm:text-base">
+              The experience stays focused on the hackathon brief: monitoring, alerts, predefined
+              test execution, AI analysis, and concise reporting for operational review.
             </p>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {productModules.map((module) => (
-              <ModuleCard key={module.href} {...module} />
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {capabilities.map((capability) => (
+              <CapabilityCard key={capability.title} {...capability} />
             ))}
           </div>
         </section>
 
-        <Card className="overflow-hidden border-[#0d2330]/12 bg-[#081722] text-white shadow-[0_34px_90px_-58px_rgba(8,23,34,0.96)]">
-          <CardContent className="grid gap-5 p-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:p-8">
-            <div className="space-y-3">
-              <Badge className="bg-white/10 text-white hover:bg-white/10">Ready to wire S3 assets</Badge>
-              <h2 className="text-3xl font-semibold tracking-tight">
-                Keep the new page structure and swap in bucket-hosted marketing images whenever you want.
-              </h2>
-              <p className="max-w-3xl text-sm leading-7 text-slate-300 sm:text-base">
-                The homepage already supports environment-based asset URLs, so
-                your current local illustrations can be replaced with real
-                hosted visuals without another component rewrite.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Button asChild size="lg">
-                <Link href="/signup">Create account</Link>
-              </Button>
-              <Button asChild size="lg" variant="secondary">
-                <Link href="/signin">Open console</Link>
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+        <section className="grid gap-5 py-4 lg:grid-cols-2" id="workflows">
+          <WorkflowPanel
+            description="Show the health picture first, then move teams cleanly into node-level investigation and alert handling."
+            eyebrow="Operations narrative"
+            imageAlt="NetPulse AI operations view with monitoring dashboards and telecom command screens."
+            imageSrc={assets.operations}
+            points={[
+              "Health and incident context appear before generic marketing claims.",
+              "Telecom labels, slices, and node references keep the story believable.",
+              "The visual direction reads closer to a product console than a landing template.",
+            ]}
+            title="Give operators a more serious first impression."
+          />
+          <WorkflowPanel
+            description="Balance automation with traceability so the product feels controlled, explainable, and ready for demo walkthroughs."
+            eyebrow="Execution model"
+            imageAlt="NetPulse AI workflow visual showing automated tests and alert-driven operational flow."
+            imageSrc={assets.workflow}
+            points={[
+              "Predefined tests reinforce repeatability instead of open-ended automation.",
+              "AI analysis is framed as support, not as magic detached from the metrics.",
+              "Primary and secondary CTAs now use high-contrast colors for immediate readability.",
+            ]}
+            title="Keep the automation story disciplined and readable."
+          />
+        </section>
+
+        <section className="pt-6" id="access">
+          <Card className="overflow-hidden border-[#102033]/10 bg-[linear-gradient(135deg,#f7fbfb_0%,#edf6f7_56%,#f4efe8_100%)] shadow-[0_28px_80px_-58px_rgba(9,22,41,0.84)]">
+            <CardContent className="flex flex-col gap-6 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+              <div className="space-y-3">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#718193]">
+                  Ready for access
+                </p>
+                <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-[#102033] sm:text-4xl">
+                  Enter the demo with clearer calls to action and a more polished front door.
+                </h2>
+                <p className="max-w-2xl text-sm leading-7 text-[#566678] sm:text-base">
+                  Create an account to walk through the full workflow, or sign in directly if you
+                  already have access to the dashboard environment.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-3">
+                <Button asChild className={primaryCtaClassName} size="lg">
+                  <Link href="/signup">
+                    Create account
+                    <ArrowRight className="size-4" />
+                  </Link>
+                </Button>
+                <Button asChild className={secondaryCtaClassName} size="lg" variant="outline">
+                  <Link href="/signin">Sign in now</Link>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </section>
       </div>
     </main>
   );
 }
 
-function LandingNavLink({ children, href }: { children: string; href: string }) {
-  return (
-    <Link
-      className="rounded-full px-3 py-2 transition-colors hover:bg-background/70 hover:text-foreground"
-      href={href}
-    >
-      {children}
-    </Link>
-  );
-}
-
-function SignalCard({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-[1.5rem] border border-border/70 bg-background/72 px-4 py-4">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-        {label}
-      </p>
-      <p className="mt-2 text-sm font-medium leading-6 text-foreground">{value}</p>
-    </div>
-  );
-}
-
-function OverlayMetric({ title, value }: { title: string; value: string }) {
-  return (
-    <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-4">
-      <p className="text-sm font-medium text-slate-100">{title}</p>
-      <p className="mt-2 text-sm leading-6 text-slate-400">{value}</p>
-    </div>
-  );
-}
-
-function VisualStory({
-  assetUrl,
-  badge,
-  description,
+function InlineDetail({
+  icon: Icon,
   title,
+  value,
 }: {
-  assetUrl: string;
-  badge: string;
-  description: string;
+  icon: LucideIcon;
   title: string;
+  value: string;
 }) {
   return (
-    <Card className="overflow-hidden border-border/60 bg-card/92">
-      <CardContent className="space-y-5 p-5 lg:p-6">
-        <div className="space-y-3">
-          <Badge variant="secondary">{badge}</Badge>
-          <div className="space-y-2">
-            <h3 className="text-2xl font-semibold tracking-tight">{title}</h3>
-            <p className="text-sm leading-7 text-muted-foreground sm:text-base">{description}</p>
-          </div>
-        </div>
-        <div className="overflow-hidden rounded-[1.75rem] border border-border/70 bg-[#0f2431]">
-          <Image
-            alt={title}
-            className="h-auto w-full object-cover"
-            height={900}
-            sizes="(min-width: 1024px) 46vw, 100vw"
-            src={assetUrl}
-            width={1400}
-          />
-        </div>
-      </CardContent>
-    </Card>
+    <div className="rounded-[1.4rem] border border-[#102033]/8 bg-[#f9fbfb] p-4">
+      <div className="flex size-10 items-center justify-center rounded-2xl bg-[#0f6c7b]/10 text-[#0f6c7b]">
+        <Icon className="size-5" />
+      </div>
+      <p className="mt-3 text-sm font-semibold text-[#102033]">{title}</p>
+      <p className="mt-2 text-sm leading-6 text-[#5c6c7d]">{value}</p>
+    </div>
   );
 }
 
@@ -421,42 +385,90 @@ function CapabilityCard({
   title: string;
 }) {
   return (
-    <div className="rounded-[1.5rem] border border-border/70 bg-background/70 p-4">
-      <div className="flex size-10 items-center justify-center rounded-2xl bg-primary/12 text-primary">
-        <Icon className="size-4" />
+    <Card className="border-[#102033]/8 bg-white/72 shadow-[0_20px_54px_-44px_rgba(10,24,40,0.82)]">
+      <CardHeader className="gap-4">
+        <div className="flex size-12 items-center justify-center rounded-2xl border border-[#0f6c7b]/16 bg-[#0f6c7b]/10 text-[#0f6c7b]">
+          <Icon className="size-5" />
+        </div>
+        <div className="space-y-2">
+          <CardTitle className="text-lg text-[#102033]">{title}</CardTitle>
+          <p className="text-sm leading-7 text-[#5c6c7d]">{description}</p>
+        </div>
+      </CardHeader>
+    </Card>
+  );
+}
+
+function DarkSignalCard({
+  detail,
+  icon: Icon,
+  label,
+  value,
+}: {
+  detail: string;
+  icon: LucideIcon;
+  label: string;
+  value: string;
+}) {
+  return (
+    <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.05] p-4 shadow-[0_22px_50px_-36px_rgba(0,0,0,0.8)]">
+      <div className="flex items-center gap-3">
+        <div className="flex size-10 items-center justify-center rounded-2xl bg-[#2f90a2]/18 text-[#95e1ea]">
+          <Icon className="size-5" />
+        </div>
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+            {label}
+          </p>
+          <p className="mt-1 text-sm font-semibold text-white">{value}</p>
+        </div>
       </div>
-      <p className="mt-4 text-base font-semibold text-foreground">{title}</p>
-      <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
+      <p className="mt-3 text-sm leading-6 text-slate-300">{detail}</p>
     </div>
   );
 }
 
-function ModuleCard({
+function WorkflowPanel({
   description,
-  href,
-  icon: Icon,
+  eyebrow,
+  imageAlt,
+  imageSrc,
+  points,
   title,
 }: {
   description: string;
-  href: string;
-  icon: LucideIcon;
+  eyebrow: string;
+  imageAlt: string;
+  imageSrc: string;
+  points: string[];
   title: string;
 }) {
   return (
-    <Card className="border-border/60 bg-card/92 transition-transform duration-200 hover:-translate-y-0.5">
-      <CardHeader className="gap-4">
-        <div className="flex size-11 items-center justify-center rounded-2xl border border-primary/20 bg-primary/12 text-primary">
-          <Icon className="size-5" />
+    <Card className="overflow-hidden border-[#102033]/8 bg-white/74 shadow-[0_24px_60px_-46px_rgba(10,24,40,0.84)]">
+      <div className="overflow-hidden border-b border-[#102033]/8 bg-[#eef5f6]">
+        <Image
+          alt={imageAlt}
+          className="h-auto w-full object-cover"
+          height={900}
+          sizes="(min-width: 1024px) 34vw, 100vw"
+          src={imageSrc}
+          width={1400}
+        />
+      </div>
+      <CardContent className="p-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#718193]">
+          {eyebrow}
+        </p>
+        <h3 className="mt-3 text-2xl font-semibold tracking-tight text-[#102033]">{title}</h3>
+        <p className="mt-3 text-sm leading-7 text-[#5c6c7d] sm:text-base">{description}</p>
+        <div className="mt-5 space-y-3">
+          {points.map((point) => (
+            <div className="flex items-start gap-3" key={point}>
+              <CheckCircle2 className="mt-0.5 size-5 text-[#0f6c7b]" />
+              <p className="text-sm leading-6 text-[#445466]">{point}</p>
+            </div>
+          ))}
         </div>
-        <div className="space-y-2">
-          <CardTitle className="text-lg">{title}</CardTitle>
-          <p className="text-sm leading-6 text-muted-foreground">{description}</p>
-        </div>
-      </CardHeader>
-      <CardContent className="pt-0">
-        <Button asChild variant="outline">
-          <Link href={href}>Open module</Link>
-        </Button>
       </CardContent>
     </Card>
   );

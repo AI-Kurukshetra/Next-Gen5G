@@ -12,6 +12,7 @@ const initialCreateAlertState: CreateAlertFormState = {
   fieldErrors: {},
   message: "",
   status: "idle",
+  values: {},
 };
 
 const selectClassName =
@@ -77,7 +78,7 @@ export function CreateAlertForm({ nodes }: CreateAlertFormProps) {
                   <Label htmlFor="alert-node">Node</Label>
                   <select
                     className={selectClassName}
-                    defaultValue=""
+                    defaultValue={state.values.nodeId ?? ""}
                     id="alert-node"
                     name="nodeId"
                   >
@@ -96,7 +97,7 @@ export function CreateAlertForm({ nodes }: CreateAlertFormProps) {
                   <Label htmlFor="alert-metricType">Metric Type</Label>
                   <select
                     className={selectClassName}
-                    defaultValue="latency_ms"
+                    defaultValue={state.values.metricType || "latency_ms"}
                     id="alert-metricType"
                     name="metricType"
                   >
@@ -113,7 +114,7 @@ export function CreateAlertForm({ nodes }: CreateAlertFormProps) {
                   <Label htmlFor="alert-severity">Severity</Label>
                   <select
                     className={selectClassName}
-                    defaultValue="warning"
+                    defaultValue={state.values.severity || "warning"}
                     id="alert-severity"
                     name="severity"
                   >
@@ -127,7 +128,12 @@ export function CreateAlertForm({ nodes }: CreateAlertFormProps) {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="alert-title">Title</Label>
-                  <Input id="alert-title" name="title" placeholder="Latency spike on core node" />
+                  <Input
+                    defaultValue={state.values.title ?? ""}
+                    id="alert-title"
+                    name="title"
+                    placeholder="Latency spike on core node"
+                  />
                   {state.fieldErrors.title?.[0] ? (
                     <p className="text-sm text-destructive">{state.fieldErrors.title[0]}</p>
                   ) : null}
@@ -135,6 +141,7 @@ export function CreateAlertForm({ nodes }: CreateAlertFormProps) {
                 <div className="space-y-2">
                   <Label htmlFor="alert-currentValue">Current Value</Label>
                   <Input
+                    defaultValue={state.values.currentValue ?? ""}
                     id="alert-currentValue"
                     name="currentValue"
                     step="0.01"
@@ -147,6 +154,7 @@ export function CreateAlertForm({ nodes }: CreateAlertFormProps) {
                 <div className="space-y-2">
                   <Label htmlFor="alert-thresholdValue">Threshold Value</Label>
                   <Input
+                    defaultValue={state.values.thresholdValue ?? ""}
                     id="alert-thresholdValue"
                     name="thresholdValue"
                     step="0.01"
@@ -163,6 +171,7 @@ export function CreateAlertForm({ nodes }: CreateAlertFormProps) {
               <div className="space-y-2">
                 <Label htmlFor="alert-summary">Summary</Label>
                 <Input
+                  defaultValue={state.values.summary ?? ""}
                   id="alert-summary"
                   name="summary"
                   placeholder="Include impact, expected threshold, and operational context."

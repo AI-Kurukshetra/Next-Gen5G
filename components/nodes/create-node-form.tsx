@@ -12,6 +12,7 @@ const initialCreateNodeState: CreateNodeFormState = {
   fieldErrors: {},
   message: "",
   status: "idle",
+  values: {},
 };
 
 const selectClassName =
@@ -71,49 +72,84 @@ export function CreateNodeForm() {
               <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                 <div className="space-y-2">
                   <Label htmlFor="node-siteCode">Site code</Label>
-                  <Input id="node-siteCode" name="siteCode" placeholder="BLR-UPF-08" />
+                  <Input
+                    defaultValue={state.values.siteCode ?? ""}
+                    id="node-siteCode"
+                    name="siteCode"
+                    placeholder="BLR-UPF-08"
+                  />
                   {state.fieldErrors.siteCode?.[0] ? (
                     <p className="text-sm text-destructive">{state.fieldErrors.siteCode[0]}</p>
                   ) : null}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="node-name">Node name</Label>
-                  <Input id="node-name" name="name" placeholder="Bengaluru UPF 08" />
+                  <Input
+                    defaultValue={state.values.name ?? ""}
+                    id="node-name"
+                    name="name"
+                    placeholder="Bengaluru UPF 08"
+                  />
                   {state.fieldErrors.name?.[0] ? (
                     <p className="text-sm text-destructive">{state.fieldErrors.name[0]}</p>
                   ) : null}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="node-region">Region</Label>
-                  <Input id="node-region" name="region" placeholder="South" />
+                  <Input
+                    defaultValue={state.values.region ?? ""}
+                    id="node-region"
+                    name="region"
+                    placeholder="South"
+                  />
                   {state.fieldErrors.region?.[0] ? (
                     <p className="text-sm text-destructive">{state.fieldErrors.region[0]}</p>
                   ) : null}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="node-vendor">Vendor</Label>
-                  <Input id="node-vendor" name="vendor" placeholder="Nokia" />
+                  <Input
+                    defaultValue={state.values.vendor ?? ""}
+                    id="node-vendor"
+                    name="vendor"
+                    placeholder="Nokia"
+                  />
                   {state.fieldErrors.vendor?.[0] ? (
                     <p className="text-sm text-destructive">{state.fieldErrors.vendor[0]}</p>
                   ) : null}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="node-type">Node type</Label>
-                  <Input id="node-type" name="nodeType" placeholder="UPF" />
+                  <Input
+                    defaultValue={state.values.nodeType ?? ""}
+                    id="node-type"
+                    name="nodeType"
+                    placeholder="UPF"
+                  />
                   {state.fieldErrors.nodeType?.[0] ? (
                     <p className="text-sm text-destructive">{state.fieldErrors.nodeType[0]}</p>
                   ) : null}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="node-slice">Network slice</Label>
-                  <Input id="node-slice" name="networkSlice" placeholder="eMBB-Enterprise" />
+                  <Input
+                    defaultValue={state.values.networkSlice ?? ""}
+                    id="node-slice"
+                    name="networkSlice"
+                    placeholder="eMBB-Enterprise"
+                  />
                   {state.fieldErrors.networkSlice?.[0] ? (
                     <p className="text-sm text-destructive">{state.fieldErrors.networkSlice[0]}</p>
                   ) : null}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="node-version">Software version</Label>
-                  <Input id="node-version" name="softwareVersion" placeholder="25.1.0" />
+                  <Input
+                    defaultValue={state.values.softwareVersion ?? ""}
+                    id="node-version"
+                    name="softwareVersion"
+                    placeholder="25.1.0"
+                  />
                   {state.fieldErrors.softwareVersion?.[0] ? (
                     <p className="text-sm text-destructive">{state.fieldErrors.softwareVersion[0]}</p>
                   ) : null}
@@ -122,7 +158,7 @@ export function CreateNodeForm() {
                   <Label htmlFor="node-status">Status</Label>
                   <select
                     className={selectClassName}
-                    defaultValue="online"
+                    defaultValue={state.values.status || "online"}
                     id="node-status"
                     name="status"
                   >
@@ -138,6 +174,7 @@ export function CreateNodeForm() {
                 <div className="space-y-2">
                   <Label htmlFor="node-availability">Availability %</Label>
                   <Input
+                    defaultValue={state.values.availabilityPct ?? ""}
                     id="node-availability"
                     name="availabilityPct"
                     placeholder="99.20"

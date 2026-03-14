@@ -1,5 +1,7 @@
+export type PhaseCheckFieldName = "operatorName" | "contactEmail" | "targetNode";
+
 export type PhaseCheckFieldErrors = Partial<
-  Record<"operatorName" | "contactEmail" | "targetNode", string[]>
+  Record<PhaseCheckFieldName, string[]>
 >;
 
 export type PhaseCheckFormState = {
@@ -7,4 +9,5 @@ export type PhaseCheckFormState = {
   message: string;
   fieldErrors: PhaseCheckFieldErrors;
   lastSubmittedAt?: string;
+  values: Partial<Record<PhaseCheckFieldName, string>>;
 };

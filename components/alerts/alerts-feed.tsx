@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { deleteAlertAction, updateAlertStatusAction } from "@/app/actions/alerts";
+import { AlertRowActions } from "@/components/alerts/alert-row-actions";
 import { CreateAlertForm } from "@/components/alerts/create-alert-form";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -319,25 +319,7 @@ export function AlertsFeed({ data }: { data: AlertsFeedData }) {
                   </TableCell>
                   <TableCell>{formatUtcTimestamp(alert.createdAt)}</TableCell>
                   <TableCell>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <form action={updateAlertStatusAction}>
-                        <input name="alertId" type="hidden" value={alert.id} />
-                        <input
-                          name="status"
-                          type="hidden"
-                          value={alert.status === "open" ? "resolved" : "open"}
-                        />
-                        <Button size="sm" type="submit" variant="outline">
-                          {alert.status === "open" ? "Resolve" : "Reopen"}
-                        </Button>
-                      </form>
-                      <form action={deleteAlertAction}>
-                        <input name="alertId" type="hidden" value={alert.id} />
-                        <Button size="sm" type="submit" variant="outline">
-                          Delete
-                        </Button>
-                      </form>
-                    </div>
+                    <AlertRowActions alertId={alert.id} status={alert.status} />
                   </TableCell>
                 </TableRow>
               ))

@@ -23,6 +23,7 @@ export function SignInForm() {
         <Label htmlFor="signin-email">Email</Label>
         <Input
           autoComplete="email"
+          defaultValue={state.values.email ?? ""}
           id="signin-email"
           name="email"
           placeholder="noc@netpulse.ai"
@@ -42,6 +43,7 @@ export function SignInForm() {
         </div>
         <Input
           autoComplete="current-password"
+          defaultValue={state.values.password ?? ""}
           id="signin-password"
           name="password"
           placeholder="Enter your password"

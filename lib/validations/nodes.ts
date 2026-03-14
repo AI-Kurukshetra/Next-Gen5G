@@ -1,7 +1,7 @@
 import { z } from "zod";
+import { databaseIdSchema } from "@/lib/validations/database-id";
 
 const nodeStatusSchema = z.enum(["online", "degraded", "offline", "maintenance"]);
-const uuidSchema = z.string().uuid("Invalid identifier.");
 
 export const createNodeSchema = z.object({
   availabilityPct: z.coerce
@@ -23,10 +23,10 @@ export const updateNodeSchema = z.object({
     .number()
     .min(0, "Availability must be at least 0.")
     .max(100, "Availability must be at most 100."),
-  nodeId: uuidSchema,
+  nodeId: databaseIdSchema,
   status: nodeStatusSchema,
 });
 
 export const deleteNodeSchema = z.object({
-  nodeId: uuidSchema,
+  nodeId: databaseIdSchema,
 });

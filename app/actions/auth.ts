@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { getFormValues } from "@/lib/form-values";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import {
   signInSchema,
@@ -12,6 +13,14 @@ import type {
   SignUpFormState,
 } from "@/types/auth";
 
+const signInFields = ["email", "password"] as const;
+const signUpFields = [
+  "confirmPassword",
+  "email",
+  "fullName",
+  "password",
+] as const;
+
 function createActionTimestamp() {
   return new Date().toISOString();
 }
@@ -20,16 +29,15 @@ export async function submitSignInAction(
   _previousState: SignInFormState,
   formData: FormData,
 ): Promise<SignInFormState> {
-  const result = signInSchema.safeParse({
-    email: formData.get("email"),
-    password: formData.get("password"),
-  });
+  const values = getFormValues(formData, signInFields);
+  const result = signInSchema.safeParse(values);
 
   if (!result.success) {
     return {
       fieldErrors: result.error.flatten().fieldErrors,
       message: "Review the highlighted fields and try again.",
       status: "validation_error",
+      values,
     };
   }
 
@@ -43,6 +51,7 @@ export async function submitSignInAction(
         message: "Unable to sign in. Check your credentials and try again.",
         status: "server_error",
         submittedAt: createActionTimestamp(),
+        values,
       };
     }
   } catch {
@@ -51,6 +60,7 @@ export async function submitSignInAction(
       message: "Something went wrong while signing in.",
       status: "server_error",
       submittedAt: createActionTimestamp(),
+      values,
     };
   }
 
@@ -61,18 +71,15 @@ export async function submitSignUpAction(
   _previousState: SignUpFormState,
   formData: FormData,
 ): Promise<SignUpFormState> {
-  const result = signUpSchema.safeParse({
-    confirmPassword: formData.get("confirmPassword"),
-    email: formData.get("email"),
-    fullName: formData.get("fullName"),
-    password: formData.get("password"),
-  });
+  const values = getFormValues(formData, signUpFields);
+  const result = signUpSchema.safeParse(values);
 
   if (!result.success) {
     return {
       fieldErrors: result.error.flatten().fieldErrors,
       message: "Review the highlighted fields and try again.",
       status: "validation_error",
+      values,
     };
   }
 
@@ -102,6 +109,7 @@ export async function submitSignUpAction(
           "Unable to create your account. Try a different email or review your Supabase auth settings.",
         status: "server_error",
         submittedAt: createActionTimestamp(),
+        values,
       };
     }
 
@@ -114,6 +122,7 @@ export async function submitSignUpAction(
       message: "Something went wrong while creating your account.",
       status: "server_error",
       submittedAt: createActionTimestamp(),
+      values,
     };
   }
 
@@ -123,6 +132,7 @@ export async function submitSignUpAction(
       "Account created. If email confirmation is enabled in Supabase, confirm your email and then sign in.",
     status: "success",
     submittedAt: createActionTimestamp(),
+    values: {},
   };
 }
 

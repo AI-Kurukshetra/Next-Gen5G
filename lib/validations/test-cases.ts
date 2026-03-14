@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { databaseIdSchema } from "@/lib/validations/database-id";
 
 const metricTypeSchema = z.enum([
   "latency_ms",
@@ -7,7 +8,6 @@ const metricTypeSchema = z.enum([
   "jitter_ms",
 ]);
 const passConditionSchema = z.enum(["lte", "gte"]);
-const uuidSchema = z.string().uuid("Invalid identifier.");
 
 export const createTestCaseSchema = z.object({
   category: z.string().trim().min(2, "Category is required."),
@@ -31,9 +31,9 @@ export const updateTestCaseSchema = z.object({
   isActive: z.coerce.boolean(),
   passCondition: passConditionSchema,
   passThreshold: z.coerce.number(),
-  testCaseId: uuidSchema,
+  testCaseId: databaseIdSchema,
 });
 
 export const deleteTestCaseSchema = z.object({
-  testCaseId: uuidSchema,
+  testCaseId: databaseIdSchema,
 });

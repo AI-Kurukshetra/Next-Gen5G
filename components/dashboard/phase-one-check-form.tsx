@@ -27,6 +27,7 @@ type FormFieldProps = {
   type?: ComponentProps<"input">["type"];
   placeholder: string;
   error?: string;
+  value?: string;
 };
 
 function FormField({
@@ -35,11 +36,12 @@ function FormField({
   type = "text",
   placeholder,
   error,
+  value,
 }: FormFieldProps) {
   return (
     <div className="space-y-2">
       <Label htmlFor={id}>{label}</Label>
-      <Input id={id} name={id} placeholder={placeholder} type={type} />
+      <Input defaultValue={value ?? ""} id={id} name={id} placeholder={placeholder} type={type} />
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
     </div>
   );
@@ -52,33 +54,38 @@ export function PhaseOneCheckForm() {
   );
   const safeState = state ?? initialPhaseCheckFormState;
   const fieldErrors = safeState.fieldErrors ?? {};
+  const values = safeState.values ?? {};
 
   usePhaseCheckToast({
     ...initialPhaseCheckFormState,
     ...safeState,
     fieldErrors,
+    values,
   });
 
   return (
     <form action={formAction} className="grid gap-4">
       <FormField
+        error={fieldErrors.operatorName?.[0]}
         id="operatorName"
         label="Operator or team"
         placeholder="NetOps West"
-        error={fieldErrors.operatorName?.[0]}
+        value={values.operatorName}
       />
       <FormField
+        error={fieldErrors.contactEmail?.[0]}
         id="contactEmail"
         label="Contact email"
-        type="email"
         placeholder="noc@netpulse.ai"
-        error={fieldErrors.contactEmail?.[0]}
+        type="email"
+        value={values.contactEmail}
       />
       <FormField
+        error={fieldErrors.targetNode?.[0]}
         id="targetNode"
         label="Target node"
         placeholder="BLR-UPF-07"
-        error={fieldErrors.targetNode?.[0]}
+        value={values.targetNode}
       />
 
       <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">

@@ -3,10 +3,7 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { analyzeNetworkAction } from "@/app/actions/analysis";
-import {
-  deleteAnalysisReportAction,
-  updateAnalysisReportRiskAction,
-} from "@/app/actions/analysis-reports";
+import { AnalysisReportActions } from "@/components/analysis/analysis-report-actions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -246,25 +243,8 @@ export function AnalysisConsole({ data }: { data: AnalysisPageData }) {
                   <p className="text-xs text-muted-foreground">
                     Generated: {formatUtcTimestamp(report.generatedAt)}
                   </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <form action={updateAnalysisReportRiskAction} className="flex flex-wrap items-center gap-2">
-                      <input name="reportId" type="hidden" value={report.id} />
-                      <select className="h-9 rounded-xl border border-input bg-background/90 px-2 py-1 text-xs" defaultValue={report.riskLevel} name="riskLevel">
-                        <option value="low">low</option>
-                        <option value="medium">medium</option>
-                        <option value="high">high</option>
-                        <option value="critical">critical</option>
-                      </select>
-                      <Button size="sm" type="submit" variant="outline">
-                        Update risk
-                      </Button>
-                    </form>
-                    <form action={deleteAnalysisReportAction}>
-                      <input name="reportId" type="hidden" value={report.id} />
-                      <Button size="sm" type="submit" variant="outline">
-                        Delete
-                      </Button>
-                    </form>
+                  <div className="mt-3">
+                    <AnalysisReportActions reportId={report.id} riskLevel={report.riskLevel} />
                   </div>
                   <div className="mt-3 grid gap-3 md:grid-cols-2">
                     <div>

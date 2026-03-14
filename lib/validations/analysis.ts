@@ -1,13 +1,13 @@
 import { z } from "zod";
+import { databaseIdSchema } from "@/lib/validations/database-id";
 
 const riskLevelSchema = z.enum(["low", "medium", "high", "critical"]);
-const uuidSchema = z.string().uuid("Invalid identifier.");
 
 export const updateAnalysisReportRiskSchema = z.object({
-  reportId: uuidSchema,
+  reportId: databaseIdSchema,
   riskLevel: riskLevelSchema,
 });
 
 export const deleteAnalysisReportSchema = z.object({
-  reportId: uuidSchema,
+  reportId: databaseIdSchema,
 });

@@ -22,6 +22,7 @@ export function SignUpForm() {
         <Label htmlFor="signup-fullName">Full name</Label>
         <Input
           autoComplete="name"
+          defaultValue={state.values.fullName ?? ""}
           id="signup-fullName"
           name="fullName"
           placeholder="Aarav Menon"
@@ -38,6 +39,7 @@ export function SignUpForm() {
         <Label htmlFor="signup-email">Email</Label>
         <Input
           autoComplete="email"
+          defaultValue={state.values.email ?? ""}
           id="signup-email"
           name="email"
           placeholder="ops@netpulse.ai"
@@ -52,6 +54,7 @@ export function SignUpForm() {
         <Label htmlFor="signup-password">Password</Label>
         <Input
           autoComplete="new-password"
+          defaultValue={state.values.password ?? ""}
           id="signup-password"
           name="password"
           placeholder="Create a password"
@@ -68,6 +71,7 @@ export function SignUpForm() {
         <Label htmlFor="signup-confirmPassword">Confirm password</Label>
         <Input
           autoComplete="new-password"
+          defaultValue={state.values.confirmPassword ?? ""}
           id="signup-confirmPassword"
           name="confirmPassword"
           placeholder="Confirm your password"
